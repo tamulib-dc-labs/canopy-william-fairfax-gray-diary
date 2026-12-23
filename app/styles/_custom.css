@@ -1,0 +1,478 @@
+/**
+ * Texas A&M University color variables
+ * @see https://canopy-iiif.github.io/app/docs/theming/tailwind#custom
+ */
+
+
+
+@layer properties {
+  :root,
+  :host {
+    --color-tamu-maroon: #500000;
+
+    /* Full maroon color scale for Canopy UI */
+    --color-accent-50: #fdf2f2 !important;
+    --color-accent-100: #f9e3e3 !important;
+    --color-accent-200: #f0c5c5 !important;
+    --color-accent-300: #e09898 !important;
+    --color-accent-400: #c96666 !important;
+    --color-accent-500: #aa3939 !important;
+    --color-accent-600: #8b1a1a !important;
+    --color-accent-700: #6d0000 !important;
+    --color-accent-800: #500000 !important;
+    --color-accent-900: #300000 !important;
+    --color-accent-default: #500000 !important;
+
+    --font-serif: Georgia, Times, serif;
+
+  }
+}
+
+/* Clover IIIF Viewer theme overrides
+ * Target the component directly to override Stitches-generated theme classes
+ */
+.clover-viewer,
+.clover-viewer [class*="t-"] {
+  --colors-accent: #500000 !important;
+  --colors-accentAlt: #300000 !important;
+  --colors-accentMuted: #8b1a1a !important;
+}
+
+/* Map cluster coverage polygon (hover convex hull) */
+.canopy-map .leaflet-overlay-pane path {
+  stroke: #500000 !important;
+  fill: #500000 !important;
+  fill-opacity: 0.15 !important;
+  stroke-opacity: 0.5 !important;
+}
+
+/* Map cluster overrides: maroon + rounded */
+.canopy-map__cluster {
+  background-color: #500000;
+  color: #ffffff;
+  border-radius: 50% !important;
+}
+
+.canopy-map__marker-thumb {
+  border-color: #500000 !important;
+  border-radius: 50% !important;
+}
+
+.canopy-interstitial--hero {
+  --hero-bg-start: #f6f6f6;   /* --gray-100 */
+  --hero-bg-mid:   #e9e4dc;   /* --ivory    */
+  --hero-bg-end:   #d6d3c4;   /* --cream    */
+}
+
+/* Canopy's default .canopy-interstitial ships `margin-top: -5rem; padding-top:
+ * 4rem;`, meant for a header that overlaps page content (sticky/transparent).
+ * AUXHeader is a solid, static, multi-row header, so that negative margin
+ * instead pulls the hero up into the header. Cancel it here.
+ */
+.canopy-interstitial {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.leaflet-overlay-pane path {
+  stroke: #500000 !important;
+  fill: #500000 !important;
+  fill-opacity: 0.15 !important;
+  stroke-opacity: 0.5 !important;
+}
+
+.clover-slider-header-view-all {
+    background-color: #500000 !important;
+}
+
+
+[data-testid="slider-header"] button div {
+  background-color: #500000 !important;
+}
+
+/* ── Manifest homepage link (wraps @samvera/clover-iiif/primitives Homepage) ── */
+.manifest-homepage__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  color: #500000;
+  text-decoration: none;
+}
+
+.manifest-homepage__link:hover {
+  text-decoration: underline;
+}
+
+.manifest-homepage__link svg {
+  flex-shrink: 0;
+}
+
+/* ── AggieUX-style logo strip ── */
+.logo-strip--light-gray {
+  background: #f3f3f1;
+  border-top: 2px solid rgb(209, 209, 209);
+}
+
+.logo-strip__container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-strip__left {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo-strip__left img {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+.dot-divider {
+  flex: 1 1 auto;
+  align-self: center;
+  height: 0;
+  border-bottom: 2px dotted #500000;
+  opacity: 0.55;
+}
+
+.logo-strip__right {
+  flex-shrink: 0;
+}
+
+.logo-strip__right a {
+  color: #500000;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.logo-strip__right a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .logo-strip__left img {
+    height: 32px;
+  }
+  .dot-divider {
+    display: none;
+  }
+  .logo-strip__right a {
+    font-size: 0.85rem;
+  }
+}
+
+/* ── AggieUX-style landing page hero ── */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3.4 / 1;
+  max-height: 340px;
+  overflow: hidden;
+}
+
+/* Documented deviation from the fixed aspect-ratio above: on laptop screens
+ * that aspect ratio pushes the hero's description and CTA buttons below the
+ * fold, and the featured thumbnails are only ~800px wide, so a shorter crop
+ * keeps them from being stretched as far. The explicit height cap (instead of
+ * aspect-ratio) shrinks the width rather than cropping, leaving a gap beside
+ * the image; 40vw keeps the ratio above as its ceiling.
+ */
+@media (min-width: 769px) {
+  .hero__image {
+    aspect-ratio: auto;
+    height: min(380px, 45vh, 40vw);
+    max-height: none;
+  }
+}
+
+.hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero__item-link {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: rgba(80, 0, 0, 0.85);
+  color: #ffffff;
+  font-family: "Work Sans", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  backdrop-filter: blur(2px);
+  transition: background-color 0.15s;
+}
+
+.hero__item-link:hover {
+  background: #500000;
+  color: #ffffff;
+}
+
+.hero__container {
+  max-width: 1300px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 1.5rem;
+}
+
+.hero__content {
+  background: #ffffff;
+  margin-top: -3.5rem;
+  margin-right: auto;
+  padding: 1.75rem 2.25rem 2.25rem;
+  max-width: 640px;
+  position: relative;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+}
+
+.heading-group--display .superhead {
+  display: block;
+  color: #500000;
+  font-family: var(--font-sans, sans-serif);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.heading-group--display h1 {
+  color: #500000;
+  font-family: var(--font-serif, Georgia, serif);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin: 0 0 0.85rem;
+}
+
+.hero__description {
+  color: #262626;
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0 0 1.25rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.6rem;
+  font-family: var(--font-sans, sans-serif);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid #500000;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.btn svg {
+  flex-shrink: 0;
+}
+
+.btn--cta {
+  background: #500000;
+  color: #ffffff;
+}
+
+.btn--cta:hover {
+  background: #3c0000;
+  border-color: #3c0000;
+  color: #ffffff;
+}
+
+.btn--secondary {
+  background: transparent;
+  color: #500000;
+}
+
+.btn--secondary:hover {
+  background: #500000;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .hero__image {
+    aspect-ratio: 2 / 1;
+    max-height: none;
+  }
+
+  .hero__item-link {
+    top: 0.75rem;
+    right: 0.75rem;
+    bottom: auto;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.7rem;
+  }
+
+  .hero__content {
+    margin-top: -2.5rem;
+    padding: 1.5rem 1.25rem 1.75rem;
+    max-width: none;
+  }
+}
+
+/* Slideshow (app/components/Slideshow.tsx): inline carousel of the page's
+   referencedManifests, so slides sit between the site header and footer. */
+.slideshow {
+  --slideshow-height: min(70vh, 40rem);
+  position: relative;
+  margin-block: 1.5rem 2.5rem;
+}
+
+.slideshow__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-gray-100);
+  border: 1px solid var(--color-gray-200);
+}
+
+.slideshow--enhanced .slideshow__track {
+  scrollbar-width: none;
+}
+
+.slideshow--enhanced .slideshow__track::-webkit-scrollbar {
+  display: none;
+}
+
+.slideshow__track:focus-visible {
+  outline: 2px solid var(--color-accent-default);
+  outline-offset: 2px;
+}
+
+.slideshow__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  margin: 0;
+}
+
+.slideshow__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.slideshow__figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem 1rem;
+}
+
+.slideshow__image {
+  height: var(--slideshow-height);
+  width: 100%;
+  object-fit: contain;
+}
+
+.slideshow__caption {
+  font-weight: 600;
+  text-align: center;
+  max-width: 48rem;
+}
+
+.slideshow__link:hover .slideshow__caption,
+.slideshow__link:focus-visible .slideshow__caption {
+  color: var(--color-accent-default);
+  text-decoration: underline;
+}
+
+.slideshow__controls {
+  display: none;
+}
+
+.slideshow--enhanced .slideshow__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.slideshow__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--color-accent-default);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.slideshow__button:hover,
+.slideshow__button:focus-visible {
+  background: var(--color-accent-900);
+}
+
+.slideshow__count {
+  min-width: 4rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* TAMUFooter columns: stacked on phones, so the footer doesn't widen the page
+   and push the fixed "Menu & Search" bar out of view. */
+.tamu-footer__columns {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 769px) {
+  .tamu-footer__columns {
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+}
+
+/* Markdown tables: scroll inside their frame when wider than the screen. */
+.markdown-table__frame {
+  overflow-x: auto;
+}
+
+.markdown-table__frame:focus-visible {
+  outline: 2px solid var(--color-accent-default);
+  outline-offset: 2px;
+}

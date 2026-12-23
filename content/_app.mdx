@@ -1,0 +1,51 @@
+import {Meta, Stylesheet} from "@canopy-iiif/app/head";
+import {GoogleAnalytics} from "@canopy-iiif/app/ui/server";
+
+export function Head() {
+  return (
+    <>
+      <Meta />
+      <Stylesheet />
+      <GoogleAnalytics id="G-CJRKTHT0N0" />
+      <link rel="icon" href="/favicon.ico" />
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossOrigin="true"
+      />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet"
+      />
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      />
+      {/* Only needed if a page uses the BeforeAfter component */}
+      <script src="/before-after.js" />
+      <script src="https://aux.tamu.edu/v2/2.1.1/js/aux.js" defer />
+      <script src="/aux-sprite.js" defer />
+    </>
+  );
+}
+
+export function App({children}) {
+  return (
+    <>
+      <AUXHeader />
+      <main id="main-content">{children}</main>
+      <TAMUFooter />
+    </>
+  );
+}
+
+export const Logo = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <circle className="canopy-logo-backlight" cx="250" cy="250" r="250" />
+    <path
+      className="canopy-logo-overlay"
+      d="M125,33.45C50.28,76.68,0,157.47,0,250s50.28,173.32,125,216.55c74.72-43.23,125-124.01,125-216.55S199.72,76.68,125,33.45Z"
+    />
+  </svg>
+);
