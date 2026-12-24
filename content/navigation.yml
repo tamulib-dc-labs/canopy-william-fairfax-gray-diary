@@ -1,5 +1,5 @@
 navigation:
+  - href: /feature/mapping-the-gray-diary
+    label: Mapping the Gray Diary
   - href: /search
     label: Works
-  - href: /about
-    label: About

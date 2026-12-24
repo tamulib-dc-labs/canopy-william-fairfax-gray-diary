@@ -476,3 +476,27 @@
   outline: 2px solid var(--color-accent-default);
   outline-offset: 2px;
 }
+
+/* ── StoryMap controls: visible on both the map and the dark arrows ── */
+[data-canopy-storymap] .vco-slidenav-next:focus-visible .vco-slidenav-icon::before,
+[data-canopy-storymap] .vco-slidenav-previous:focus-visible .vco-slidenav-icon::before,
+[data-canopy-storymap] [role="button"]:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 3px #500000;
+}
+
+/* StoryMap's grays fall below 4.5:1 over the tinted map */
+[data-canopy-storymap] .vco-text-content,
+[data-canopy-storymap] .vco-text-content p,
+[data-canopy-storymap] .vco-caption,
+[data-canopy-storymap] .vco-menubar-button,
+[data-canopy-storymap] .leaflet-control-attribution,
+[data-canopy-storymap] .leaflet-control-attribution a {
+  color: #404040 !important;
+}
+
+[data-canopy-storymap] .vco-text a {
+  color: #500000 !important;
+  text-decoration: underline;
+}

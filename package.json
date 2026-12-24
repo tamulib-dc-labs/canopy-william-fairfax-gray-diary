@@ -6,6 +6,7 @@
   "main": "app/scripts/canopy-build.mjs",
   "scripts": {
     "build": "tsx app/scripts/canopy-build.mts",
+    "build:exhibits": "CANOPY_BASE_URL=https://exhibits.library.tamu.edu/canopy-william-fairfax-gray-diary CANOPY_BASE_PATH=/canopy-william-fairfax-gray-diary npm run build",
     "dev": "tsx app/scripts/canopy-build.mts"
   },
   "dependencies": {

@@ -1,46 +1,30 @@
 ---
-title: Homepage example
-description: This is a homapage example for a Canopy IIIF project template.
-image: https://iiif.dc.library.northwestern.edu/iiif/3/138a94b0-175a-4152-98c7-df58661ce7d5/950,520,7100,4740/!1200,630/0/default.jpg
+title: "The William Fairfax Gray Diary"
+description: "An Eyewitness Account of the Birth of the Republic of Texas"
+image: https://digitalcollections.library.tamu.edu/iiif/2/89c%2Fimage-graydiary-0014-a1282492-a572-4476-84f6-86f92c82650f.jp2/113,586,2009,515/!1200,630/0/default.jpg
+referencedManifests:
+  - https://tamulib-dc-labs.github.io/custom-iiif-manifests/manifests/gray-diary/graydiary-search.json
 ---
 
-<Interstitials.Hero
-  headline="Use this Canopy IIIF template to create a new digital project"
-  description="This starter is yours to configure, add context to, and publish a collection that fits your project."
-  background="theme"
-  random={true}
-  links={[
-    {
-      href: "/about/get-started",
-      title: "Get Started",
-      type: "primary",
-    },
-    {
-      href: "https://nulib-ds.github.io/canopy/docs/",
-      title: "Read documentation",
-      type: "secondary",
-    },
-  ]}
+<LandingHero
+  image="https://digitalcollections.library.tamu.edu/iiif/2/89c%2Fimage-graydiary-0014-a1282492-a572-4476-84f6-86f92c82650f.jp2/113,586,2009,515/full/0/default.jpg"
+  imageAlt="Diary entry for Tuesday, October 6, 1835"
+  headline="The William Fairfax Gray Diary"
+  description="An Eyewitness Account of the Birth of the Republic of Texas"
 />
 
 <Container>
 
-## Getting started
+## About the Gray Diary
 
-Canopy IIIF is an open-source static site generator designed for IIIF collections. This template is ready for your collection, context, and publishing.
+The diary of William Fairfax Gray is one of the most vivid and essential firsthand accounts of the founding of the Republic of Texas. Kept during his travels from Virginia to Texas between 1835 and 1837, the diary captures not only Gray’s personal journey but the turbulent birth of a nation. Its pages offer a rare, day-by-day view into the Convention of 1836 at Washington-on-the-Brazos, where delegates drafted the Republic of Texas Constitution against the urgent backdrop of revolution. Without Gray’s meticulous notes, much of the atmosphere, tension, and procedural detail of those crucial weeks would be lost.
 
-### Point to your collection
+An experienced Virginia attorney and War of 1812 veteran, Gray had only recently arrived in Texas when he found himself in the midst of political upheaval and looming conflict. Because he had no formal political role in the Convention, his diary remains unusually candid. He recorded frustrations, debates, personalities, and private reactions with a frankness seldom found in official documents. From the rapid adoption of the Texas Declaration of Independence, to the contentious debates over land policy and loans, to the moment the delegates learned of the fall of the Alamo, Gray documented both the monumental decisions and the small human moments that shaped the Republic’s earliest government.
 
-- Open `canopy.yml` and set `collection` to the IIIF Collection you want to feature.
-- Review `metadata` and `featured` entries—adjust them to suit the facets and works you want to highlight.
+Beyond its value as a political chronicle, the Gray Diary offers a richly textured portrait of life in early Texas. Gray noted the people he encountered, the customs he observed, and even the cost of meals and supplies as he moved across the region. These details transform the diary from a simple record into a window onto the world of 1830s Texas, providing context for the social and cultural landscape in which the Republic emerged. Today, his diary remains a cornerstone for historians seeking to understand not only what happened during the Revolution, but how it felt to live through it.
 
-### Tune layouts and pages
+</Container>
 
-- Customize `content/index.mdx`, `content/about/`, and add new folders under `content/` for exhibits or guides.
-- Modify `content/works/_layout.mdx` to control how individual manifests render.
-- Update `content/_app.mdx` to adjust site-wide structure.
-- Browse the component catalog and usage patterns in the docs to extend the narrative beyond default manifests.
-
-<RelatedItems top={3} />
-
+<Container variant="wide">
+  <Viewer iiifContent="https://tamulib-dc-labs.github.io/custom-iiif-manifests/manifests/gray-diary/graydiary-search.json" />
 </Container>
