@@ -26,5 +26,18 @@ Beyond its value as a political chronicle, the Gray Diary offers a richly textur
 </Container>
 
 <Container variant="wide">
-  <Viewer iiifContent="https://tamulib-dc-labs.github.io/custom-iiif-manifests/manifests/gray-diary/graydiary-search.json" />
+  <Viewer
+    iiifContent="https://tamulib-dc-labs.github.io/custom-iiif-manifests/manifests/gray-diary/graydiary-search.json"
+    options={{
+      informationPanel: {
+        open: true,
+        renderToggle: true,
+        renderContentSearch: true,
+        renderAbout: false,
+        renderAnnotation: false,
+        renderContents: false,
+        renderSupplementing: false,
+      },
+    }}
+  />
 </Container>

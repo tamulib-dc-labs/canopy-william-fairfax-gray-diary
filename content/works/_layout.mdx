@@ -12,7 +12,20 @@ import {
 
 <Container variant="wide" className="canopy-work--layout">
   <div className="canopy-work--primary">
-    <Viewer iiifContent={props.manifest.id} />
+    <Viewer
+      iiifContent={props.manifest.id}
+      options={{
+        informationPanel: {
+          open: true,
+          renderToggle: true,
+          renderContentSearch: true,
+          renderAbout: false,
+          renderAnnotation: false,
+          renderContents: false,
+          renderSupplementing: false,
+        },
+      }}
+    />
   </div>
   <div className="canopy-work--secondary">
     <header>
