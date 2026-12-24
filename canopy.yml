@@ -1,8 +1,8 @@
 title: "The William Fairfax Gray Diary: An Eyewitness Account of the Birth of the Republic of Texas"
 manifest:
-  - https://digitalcollections.library.tamu.edu/do/60d612e8-73d6-480b-883c-bc687660df39/metadata/iiifmanifest3cws_multiple/default.jsonld
+  - https://tamulib-dc-labs.github.io/custom-iiif-manifests/manifests/gray-diary/graydiary-search.json
 featured:
-  - https://digitalcollections.library.tamu.edu/do/60d612e8-73d6-480b-883c-bc687660df39/metadata/iiifmanifest3cws_multiple/default.jsonld
+  - https://tamulib-dc-labs.github.io/custom-iiif-manifests/manifests/gray-diary/graydiary-search.json
 search:
   page:
     title: Search
